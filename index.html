@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXZIN - Error al activar Ejecutar al inicio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#070b14;
+    color:#fff;
+    font-family:'Segoe UI',sans-serif;
+    line-height:1.7;
+}
+
+header{
+    background:#0c1220;
+    border-bottom:1px solid #1d2738;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:0 25px;
+}
+
+.nav{
+    height:75px;
+    display:flex;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#00d4ff;
+}
+
+.hero{
+    padding:70px 0 40px;
+}
+
+.badge{
+    display:inline-block;
+    background:rgba(0,212,255,.12);
+    border:1px solid rgba(0,212,255,.25);
+    color:#00d4ff;
+    padding:8px 14px;
+    border-radius:999px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#a5b4c8;
+    max-width:850px;
+}
+
+.card{
+    background:#0d1322;
+    border:1px solid #1f2937;
+    border-radius:18px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#d5dce7;
+}
+
+.step{
+    margin-bottom:40px;
+}
+
+.step:last-child{
+    margin-bottom:0;
+}
+
+.number{
+    width:42px;
+    height:42px;
+    background:rgba(0,212,255,.15);
+    color:#00d4ff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.code{
+    background:#050812;
+    border:1px solid #1f2937;
+    padding:12px;
+    border-radius:10px;
+    margin:15px 0;
+    color:#7dd3fc;
+    font-family:Consolas,monospace;
+}
+
+ul{
+    margin-left:20px;
+    margin-top:10px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+footer{
+    text-align:center;
+    padding:35px;
+    color:#8b96a8;
+    border-top:1px solid #1f2937;
+    margin-top:50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <div class="nav">
+            <div class="logo">LUXZIN</div>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <span class="badge">Centro de Ayuda</span>
+
+        <h1>Error al activar/desactivar la opción "Ejecutar al inicio"</h1>
+
+        <p>
+            Si activaste la opción <strong>Ejecutar al inicio</strong> en LUXZIN y viste un error,
+            aquí te explicamos qué sucedió y cómo solucionarlo.
+        </p>
+    </div>
+</section>
+
+<div class="container">
+
+    <div class="card">
+        <h2>¿Qué pasó?</h2>
+
+        <p>
+            LUXZIN intentó registrar una tarea programada llamada
+            <strong>LUXZINStartup</strong> mediante el Programador de tareas de Windows
+            para ejecutarse automáticamente al iniciar sesión.
+        </p>
+
+        <br>
+
+        <p>
+            Como LUXZIN se ejecuta con privilegios de administrador, Windows ignora
+            el método tradicional utilizado por muchas aplicaciones para iniciarse
+            automáticamente. Por esta razón, LUXZIN utiliza el Programador de tareas.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <div class="step">
+            <div class="number">1</div>
+
+            <h2>Asegúrese de que el Programador de tareas esté activo</h2>
+
+            <p>Presione Win + R y escriba:</p>
+
+            <div class="code">services.msc</div>
+
+            <p>
+                Busque el servicio <strong>Programador de tareas</strong>.
+                Debe encontrarse en estado <strong>En ejecución</strong> y con inicio
+                <strong>Automático</strong>.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="number">2</div>
+
+            <h2>Comprobar restricciones de políticas</h2>
+
+            <p>
+                Algunos equipos empresariales pueden impedir la creación de tareas
+                programadas mediante políticas de seguridad.
+            </p>
+
+            <p>
+                Si su equipo es administrado por una organización, solicite que se
+                permita la tarea <strong>LUXZINStartup</strong>.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="number">3</div>
+
+            <h2>Desactivar temporalmente el antivirus</h2>
+
+            <p>
+                Algunos antivirus bloquean automáticamente la creación de tareas
+                programadas.
+            </p>
+
+            <p>
+                Desactive temporalmente el antivirus, vuelva a habilitar
+                "Ejecutar al inicio" en LUXZIN y posteriormente reactive la protección.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="number">4</div>
+
+            <h2>Crear la tarea manualmente</h2>
+
+            <p>Presione Win + R y ejecute:</p>
+
+            <div class="code">taskschd.msc</div>
+
+            <ul>
+                <li>Seleccione <strong>Crear tarea...</strong></li>
+                <li>Nombre: <strong>LUXZINStartup</strong></li>
+                <li>Active <strong>Ejecutar con los privilegios más altos</strong></li>
+                <li>Configure el activador como <strong>Al iniciar sesión</strong></li>
+                <li>Agregue una acción de tipo <strong>Iniciar un programa</strong></li>
+            </ul>
+
+            <div class="code">
+C:\Program Files\LUXZIN\LUXZIN.exe
+            </div>
+
+            <p>Argumento:</p>
+
+            <div class="code">--startup</div>
+        </div>
+
+        <div class="step">
+            <div class="number">5</div>
+
+            <h2>Reinstalar LUXZIN</h2>
+
+            <p>
+                Como último recurso, desinstale LUXZIN e instale nuevamente la versión
+                más reciente.
+            </p>
+
+            <p>
+                Cuando aparezca la ventana UAC, seleccione <strong>Sí</strong>
+                para conceder los permisos necesarios.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>¿Sigue sin funcionar?</h2>
+
+        <p>
+            Si el problema continúa, recopile:
+        </p>
+
+        <ul>
+            <li>Versión de Windows.</li>
+            <li>Antivirus instalado.</li>
+            <li>Si el equipo pertenece a una empresa u organización.</li>
+            <li>Captura de pantalla del error.</li>
+        </ul>
+
+        <br>
+
+        <p>
+            Esta información ayudará a identificar el origen del problema más rápidamente.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 LUXZIN • Centro de Ayuda
+</footer>
+
+</body>
+</html>
